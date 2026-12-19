@@ -9,9 +9,11 @@ body {
     height: 100vh; /* fallback для браузеров без dynamic viewport units */
     height: 100dvh;
     min-height: 100dvh;
-    background: #111;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(42, 75, 82, 0.3), transparent 55%),
+        #10151a;
     color: #fff;
-    font-family: Arial, sans-serif;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
     overflow: hidden;
 }
 
@@ -24,11 +26,13 @@ body {
 
 button {
     color: #fff;
-    background: #292929;
-    border: 1px solid #707070;
-    border-radius: 10px;
+    background: linear-gradient(180deg, #303b40, #222b30);
+    border: 1px solid #53656a;
+    border-radius: 12px;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
 button:focus-visible {
@@ -59,7 +63,7 @@ button.is-pressed {
     height: 100vh; /* fallback */
     height: 100dvh;
     min-height: 0;
-    max-width: 1200px;
+    max-width: 1400px;
     display: flex;
     flex-direction: column;
     padding:
@@ -74,29 +78,46 @@ button.is-pressed {
     position: relative;
     z-index: 5;
     flex: 0 0 auto;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, rgba(32, 43, 48, 0.94), rgba(22, 30, 35, 0.94));
+    border: 1px solid rgba(133, 163, 165, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .header-main-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
 }
 
 .game-header h1 {
     margin: 0;
-    font-size: 20px;
+    color: #f3c96b;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 12px rgba(243, 201, 107, 0.18);
 }
 
 .game-stats {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 8px 14px;
-    margin-top: 4px;
-    font-size: 13px;
-    color: #ddd;
+    gap: 6px 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #d3e0df;
+}
+
+.game-stats span {
+    padding: 5px 10px;
+    background: rgba(8, 15, 18, 0.42);
+    border: 1px solid rgba(139, 168, 167, 0.16);
+    border-radius: 999px;
+    white-space: nowrap;
 }
 
 .game-toolbar {
@@ -107,9 +128,17 @@ button.is-pressed {
 
 .next-player-button {
     min-height: 36px;
-    padding: 7px 10px;
-    font-size: 12px;
+    padding: 8px 12px;
+    color: #f1e8cc;
+    font-size: 13px;
     touch-action: manipulation;
+}
+
+.next-player-button:hover,
+.menu-toggle:hover,
+.game-menu button:hover {
+    background: linear-gradient(180deg, #3c5054, #29393d);
+    border-color: #8ca8a7;
 }
 
 .game-menu-wrap {
@@ -124,8 +153,8 @@ button.is-pressed {
     padding: 0;
     font-size: 26px;
     line-height: 1;
-    background: #3b3b3b;
-    border-color: #8f8f8f;
+    background: linear-gradient(180deg, #3b4c50, #29373b);
+    border-color: #71888a;
     touch-action: manipulation;
 }
 
@@ -138,10 +167,10 @@ button.is-pressed {
     min-width: min(260px, calc(100vw - 24px));
     padding: 8px;
     gap: 7px;
-    background: rgba(28, 28, 28, 0.98);
-    border: 1px solid #777;
-    border-radius: 12px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    background: rgba(24, 34, 38, 0.98);
+    border: 1px solid #607477;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
 }
 
 .game-menu button {
@@ -157,7 +186,7 @@ button.is-pressed {
 }
 
 #fullscreen {
-    background: #1c5b36;
+    background: linear-gradient(180deg, #24744d, #185639);
 }
 
 .game-layout {
@@ -176,7 +205,13 @@ button.is-pressed {
     width: 100%;
     min-width: 0;
     min-height: 0;
+    padding: 10px;
     overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, rgba(47, 70, 72, 0.36), rgba(18, 26, 30, 0.72));
+    border: 1px solid rgba(128, 157, 157, 0.2);
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 12px 30px rgba(0, 0, 0, 0.24);
 }
 
 #game {
@@ -186,8 +221,9 @@ button.is-pressed {
     background: #fff;
     image-rendering: pixelated;
     touch-action: none;
-    border-radius: 4px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 7px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.38);
 }
 
 /* На широком экране управление скрыто: остаются клавиатура и мышь. */
@@ -195,39 +231,39 @@ button.is-pressed {
     display: none;
 }
 
-/* На телефонах управление получает собственную строку под игрой.
- * Кнопки не являются overlay и физически не могут закрыть холст. */
+/* На телефонах управление располагается поверх поля, в правом нижнем углу. */
 @media (pointer: coarse), (max-width: 700px) {
     .game-layout {
         flex-direction: column;
-        gap: 10px;
+        gap: 0;
     }
 
     .game-board {
-        padding: 0;
+        align-items: flex-end;
+        padding: 8px;
     }
 
     .mobile-controls {
-        position: static;
-        z-index: auto;
+        position: absolute;
+        z-index: 4;
+        right: 19px;
+        bottom: 9px;
         display: block;
-        flex: 0 0 auto;
-        width: 100%;
-        padding: 0 12px 12px;
-        pointer-events: auto;
+        width: auto;
+        padding: 0;
+        pointer-events: none;
     }
 
     .movement-controls {
         display: grid;
         grid-template-columns: repeat(3, 56px);
         grid-template-rows: repeat(2, 56px);
-        justify-content: center;
-        gap: 12px;
-        margin: 0 auto;
+        justify-content: end;
+        gap: 7px;
+        margin: 0;
+        pointer-events: auto;
     }
 
-    /* Полупрозрачные квадратные кнопки в духе тач-управления Minecraft.
-     * Они не заслоняют карту, но светлая пиктограмма хорошо читается на ней. */
     .control-btn {
         display: flex;
         align-items: center;
@@ -237,38 +273,32 @@ button.is-pressed {
         height: 56px;
         min-height: 56px;
         padding: 0;
-        color: rgba(255, 255, 255, 0.92);
+        color: rgba(255, 255, 255, 0.96);
         font-size: 24px;
         font-weight: 700;
         line-height: 1;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
         user-select: none;
         -webkit-user-select: none;
-        /* Отменяет delay/scroll-gesture именно на игровых стрелках. */
         touch-action: none;
-        background: linear-gradient(135deg,
-            rgba(245, 250, 250, 0.25),
-            rgba(158, 174, 177, 0.14));
-        border: 1px solid rgba(255, 255, 255, 0.34);
-        border-radius: 5px;
+        background: linear-gradient(145deg, rgba(225, 238, 239, 0.32), rgba(84, 101, 105, 0.38));
+        border: 1px solid rgba(255, 255, 255, 0.48);
+        border-radius: 8px;
         box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.22),
-            0 2px 5px rgba(0, 0, 0, 0.28);
-        backdrop-filter: blur(1px);
-        -webkit-backdrop-filter: blur(1px);
+            inset 0 1px 0 rgba(255, 255, 255, 0.2),
+            0 3px 8px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
     }
 
     .control-btn.is-pressed,
     .control-btn:active {
         color: #fff;
-        background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.54),
-            rgba(205, 218, 220, 0.38));
-        border-color: rgba(255, 255, 255, 0.82);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(180, 203, 205, 0.5));
+        border-color: rgba(255, 255, 255, 0.86);
         box-shadow:
             inset 0 1px 2px rgba(0, 0, 0, 0.2),
             0 1px 3px rgba(0, 0, 0, 0.3);
-        transform: translateY(1px);
     }
 
     .up { grid-column: 2; grid-row: 1; }
@@ -298,13 +328,38 @@ button.is-pressed {
         gap: 4px 10px;
         font-size: 12px;
     }
+
+    .game-header {
+        padding: 8px 10px;
+        margin-bottom: 8px;
+    }
+
+    .game-stats span {
+        padding: 4px 8px;
+    }
+
 }
 
-/* Альбомный телефон: D-pad занимает отдельную левую колонку, а не слой над картой. */
+/* Альбомный телефон: оставляем больше игрового поля и уменьшаем крестовину. */
 @media (pointer: coarse) and (orientation: landscape) {
     .game-layout {
-        flex-direction: row;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .game-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         gap: 12px;
+        padding: 6px 12px;
+        margin-bottom: 6px;
+    }
+
+    .header-main-row {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        gap: 8px;
     }
 
     .game-header h1 {
@@ -312,28 +367,31 @@ button.is-pressed {
     }
 
     .game-stats {
-        justify-content: flex-start;
+        flex: 0 1 auto;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 4px;
         margin-top: 0;
     }
 
+    .game-stats span {
+        padding: 4px 8px;
+    }
+
     .mobile-controls {
-        order: -1;
-        display: flex;
-        align-items: flex-end;
-        flex: 0 0 172px;
-        width: 172px;
-        padding: 8px 0;
+        right: 19px;
+        bottom: 9px;
     }
 
     .game-board {
-        padding: 0;
+        padding: 8px;
     }
 
     .movement-controls {
         grid-template-columns: repeat(3, 48px);
         grid-template-rows: repeat(2, 48px);
-        gap: 10px;
-        justify-content: start;
+        gap: 6px;
+        justify-content: end;
         margin: 0;
     }
 
@@ -346,7 +404,82 @@ button.is-pressed {
     }
 }
 
+@media (orientation: landscape) and (max-width: 900px) {
+    .game-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 12px;
+        margin-bottom: 6px;
+    }
+
+    .game-header h1 {
+        display: none;
+    }
+
+    .header-main-row {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .game-stats {
+        flex: 0 1 auto;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 4px;
+        margin-top: 0;
+    }
+
+    .game-stats span {
+        padding: 4px 8px;
+    }
+}
+
+@media (orientation: landscape) and (max-width: 550px) {
+    .game-header {
+        gap: 6px;
+        padding-inline: 8px;
+    }
+
+    .header-main-row {
+        gap: 5px;
+    }
+
+    .next-player-button {
+        max-width: 105px;
+        padding-inline: 7px;
+        font-size: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .menu-toggle {
+        width: 42px;
+        height: 42px;
+    }
+
+    .game-stats {
+        gap: 3px;
+        font-size: 10px;
+    }
+
+    .game-stats span {
+        padding: 4px 5px;
+    }
+}
+
 @media (max-width: 390px) {
+    .game-header {
+        padding: 9px 10px;
+    }
+
+    .header-main-row {
+        gap: 8px;
+    }
+
     .next-player-button {
         max-width: 130px;
         padding-inline: 8px;
